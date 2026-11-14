@@ -38,9 +38,7 @@
             plasma-manager.homeModules.plasma-manager
             # Unfree allowed on both hosts.
             # NixOS: allowed system-wide in os/configuration.nix.
-            ({ pkgs, lib, ... }: {
-              nixpkgs.config.allowUnfree = true;
-            })
+            { nixpkgs.config.allowUnfree = true; }
           ];
         };
     in

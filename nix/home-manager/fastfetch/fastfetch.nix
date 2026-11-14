@@ -6,7 +6,7 @@ let
     if pkgs.stdenv.hostPlatform.isLinux then
       "birth_install=$(stat -c %W /);"
     else
-      "birth_install=$(stat -f %B /);";
+      "birth_install=$(stat -f %B /var/db/.AppleSetupDone);";
   logo = if pkgs.stdenv.hostPlatform.isLinux then ./logo-linux.png else ./logo-mac.png;
 in
 {

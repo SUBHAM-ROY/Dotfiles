@@ -3,7 +3,6 @@
 {
   programs.lazygit = {
     enable = true;
-    enableFishIntegration = true;
     shellWrapperName = "gg";
     settings = {
       gui = {

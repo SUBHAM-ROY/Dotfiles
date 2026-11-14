@@ -13,7 +13,6 @@ in
   programs.yazi = {
     enable = true;
     shellWrapperName = "y";
-    enableFishIntegration = true;
     settings = {
       mgr = {
         show_hidden = true;

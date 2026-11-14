@@ -21,7 +21,7 @@ lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     };
   };
 
-  home.activation.mangohudFlatpakCopy = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+  home.activation.mangohudFlatpakCopy = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     cp -fL "$HOME/.config/MangoHud/MangoHud.conf" "$HOME/.config/MangoHud/mango.conf"
   '';
 }

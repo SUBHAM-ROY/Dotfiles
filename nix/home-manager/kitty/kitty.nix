@@ -4,9 +4,6 @@
   programs.kitty = {
     enable = true;
     enableGitIntegration = true;
-    shellIntegration = {
-      enableFishIntegration = true;
-    };
     themeFile = "Carbonfox";
     font = {
       name = "MesloLGS Nerd Font Mono";
