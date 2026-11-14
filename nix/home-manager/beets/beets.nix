@@ -34,4 +34,3 @@ lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     };
   };
 }
-

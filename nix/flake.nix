@@ -20,22 +20,29 @@
   };
 
   outputs =
-    { nixpkgs, home-manager, plasma-manager, grub2-themes, nix-flatpak, ... }@inputs:
+    {
+      nixpkgs,
+      home-manager,
+      plasma-manager,
+      grub2-themes,
+      nix-flatpak,
+      ...
+    }@inputs:
     let
-      mkHomeConfig = system: home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.${system};
-        modules = [
-          ./home-manager/home.nix
-          plasma-manager.homeModules.plasma-manager
-          # Unfree handling for the standalone (macOS) config. The NixOS host
-          # allows unfree system-wide in os/configuration.nix instead.
-          ({ pkgs, lib, ... }: {
-            nixpkgs.config.allowUnfreePredicate = pkg:
-              builtins.elem (lib.getName pkg)
-                (import ./home-manager/unfree-packages.nix);
-          })
-        ];
-      };
+      mkHomeConfig =
+        system:
+        home-manager.lib.homeManagerConfiguration {
+          pkgs = nixpkgs.legacyPackages.${system};
+          modules = [
+            ./home-manager/home.nix
+            plasma-manager.homeModules.plasma-manager
+            # Unfree allowed on both hosts.
+            # NixOS: allowed system-wide in os/configuration.nix.
+            ({ pkgs, lib, ... }: {
+              nixpkgs.config.allowUnfree = true;
+            })
+          ];
+        };
     in
     {
       nixosConfigurations.roynix = nixpkgs.lib.nixosSystem {

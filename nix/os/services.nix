@@ -22,7 +22,7 @@
     packages = [
       "com.heroicgameslauncher.hgl"
       "com.github.tchx84.Flatseal"
-      "org.freedesktop.Platform.VulkanLayer.MangoHud/x86_64/25.08"
+      "org.freedesktop.Platform.VulkanLayer.MangoHud/x86_64/26.08"
     ];
     overrides = {
       "com.heroicgameslauncher.hgl" = {
@@ -69,7 +69,7 @@
   # Enable tailscaled
   services.tailscale.enable = true;
 
-  # Navidrome music streaming server
+  # Navidrome music streaming server (tailscale-only; LAN blocked by firewall)
   services.navidrome = {
     enable = true;
     environmentFile = "/var/lib/navidrome/env";

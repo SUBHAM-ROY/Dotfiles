@@ -23,20 +23,23 @@ the installer generated for this box:
 cp /etc/nixos/hardware-configuration.nix ~/dotfiles/nix/os/hardware-configuration.nix
 ```
 
+The installer's file has no compression configured — re-add `compress=zstd`
+to the `options` of the three btrfs mounts (`/`, `/home`, `/nix`), matching
+what was in the repo version.
+
 ## 4. First rebuild (from the local clone)
 
 ```bash
-# Flakes aren't enabled yet, so pass the experimental features for this first rebuild:
+# Flakes aren't enabled yet, so pass the experimental features for this first rebuild.
+# This also activates Home Manager (users.sroy) — no standalone HM run needed.
 sudo NIX_CONFIG="experimental-features = nix-command flakes" \
   nixos-rebuild switch --flake ~/dotfiles/nix#roynix
-nix run github:nix-community/home-manager -- switch --flake ~/dotfiles/nix#sroy
 ```
 
 Flakes are now enabled, so from here on use `nh`:
 
 ```bash
 nh os switch
-nh home switch
 ```
 
 ## 5. Install external KDE plugins
@@ -63,7 +66,7 @@ programs.plasma = {
 ```
 
 ```bash
-nh home switch
+nh os switch
 ```
 
 After it applies, flip back to `enable = false` so subsequent rebuilds don't reset manual KDE tweaks:

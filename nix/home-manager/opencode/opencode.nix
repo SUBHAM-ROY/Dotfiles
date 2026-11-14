@@ -38,7 +38,6 @@ lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
           "*" = "ask";
           "ls *" = lib.hm.dag.entryAfter [ "*" ] "allow";
           "fd *" = lib.hm.dag.entryAfter [ "*" ] "allow";
-          "find *" = lib.hm.dag.entryAfter [ "*" ] "allow";
           "which *" = lib.hm.dag.entryAfter [ "*" ] "allow";
           "pwd" = lib.hm.dag.entryAfter [ "*" ] "allow";
           "id" = lib.hm.dag.entryAfter [ "*" ] "allow";

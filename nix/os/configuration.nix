@@ -1,8 +1,9 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
-
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   imports = [
@@ -45,14 +46,11 @@
     enable = true;
     plugins = with pkgs; [ networkmanager-openvpn ];
   };
-  # Firewall settings
-  # networking.firewall.allowedTCPPorts = [ ... ];
+  # Firewall (open by default; exceptions per-interface):
   networking.firewall.interfaces.wlo1.allowedTCPPorts = [
     9090 # Calibre connect
     445 # SMB
   ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # networking.firewall.enable = false;
 
   # Set your time zone.
   time.timeZone = "America/Vancouver";
@@ -157,10 +155,8 @@
       "networkmanager"
       "wheel"
       "podman"
-      "samba"
       "navidrome"
     ];
-    # packages = with pkgs; [ ];
   };
 
   # Allow unfree packages
@@ -176,10 +172,10 @@
     auto-optimise-store = true;
   };
 
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-generations +5";
+  # Periodic gc for system and user profiles (nh clean all)
+  programs.nh.clean = {
+    enable = true;
+    extraArgs = "--keep-since 14d";
   };
 
   # This value determines the NixOS release from which the default

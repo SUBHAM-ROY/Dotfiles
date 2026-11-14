@@ -37,9 +37,8 @@
       fdd = "fd -t d -u";
 
       hms = "nh home switch";
-      hmu = "nh home switch -u";
       nos = "nh os switch";
-      nou = "nh os switch -u";
+      nfu = ''nix flake update --flake ~/dotfiles/nix/ --option access-tokens "github.com="(gh auth token)'';
 
       gfc = "git branch -a | fzf | sed 's/remotes\\/origin\\///' | xargs git checkout";
       gfd = "git branch | fzf --multi | xargs git branch -D";
@@ -53,9 +52,7 @@
     };
 
     functions = {
-      vplug = "nvim ~/.config/nvim/plugins/$argv[1].lua";
-      timer = "systemd-run --user --on-active=$argv[1] aplay -d 3 ~/Downloads/timer.wav";
-      sleep_after = "systemd-run --on-active=$argv[1] sudo systemctl suspend";
+      vplug = "nvim ~/.config/nvim/plugin/$argv[1].lua";
       nix-val = "nix eval --read-only --json ~/dotfiles/nix/.#nixosConfigurations.roynix.options.$argv[1].definitionsWithLocations";
     };
 

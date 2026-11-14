@@ -1,7 +1,13 @@
-{ ... }:
+{ pkgs, ... }:
 
 let
   esc = builtins.fromJSON ''"\u001b"'';
+  osAge =
+    if pkgs.stdenv.hostPlatform.isLinux then
+      "birth_install=$(stat -c %W /);"
+    else
+      "birth_install=$(stat -f %B /);";
+  logo = if pkgs.stdenv.hostPlatform.isLinux then ./logo-linux.png else ./logo-mac.png;
 in
 {
   programs.fastfetch = {
@@ -9,7 +15,7 @@ in
 
     settings = {
       logo = {
-        source = "$HOME/Downloads/logo.png";
+        source = logo;
         type = "kitty-icat";
         height = 25;
         width = 50;
@@ -177,7 +183,7 @@ in
           type = "command";
           key = "󰔟 OS Age";
           keyColor = "magenta";
-          text = "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days";
+          text = "${osAge} current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days";
         }
         {
           type = "uptime";

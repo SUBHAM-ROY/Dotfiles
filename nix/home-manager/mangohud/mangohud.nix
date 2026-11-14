@@ -20,4 +20,8 @@ lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       winesync = true;
     };
   };
+
+  home.activation.mangohudFlatpakCopy = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    cp -fL "$HOME/.config/MangoHud/MangoHud.conf" "$HOME/.config/MangoHud/mango.conf"
+  '';
 }
