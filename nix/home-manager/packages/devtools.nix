@@ -7,7 +7,6 @@
       # LSPs
       nixd
       pyright
-      rust-analyzer
       markdown-oxide
 
       # Formatters / Linters
@@ -18,9 +17,7 @@
       tree-sitter
 
       # Languages / Toolchains
-      cargo
-      rustc
-      rustfmt
+      # For Rust, use direnv with cargo, rustc, rustfmt, rust-analyzer inside the Rust project folder
       uv
       nodejs
     ]

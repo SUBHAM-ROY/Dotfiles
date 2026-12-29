@@ -18,6 +18,24 @@ end
 Snacks.setup({
   rename = { enabled = true },
   input = { enabled = true },
+  image = {
+    enabled = true,
+    math = {
+      latex = {
+        font_size = 'normalsize',
+        -- Size the PDF page before Snacks fits the image to the window.
+        tpl = [[
+          \documentclass[preview,border=0pt,varwidth=1000pt,12pt]{standalone}
+          \usepackage{${packages}}
+          \begin{document}
+          ${header}
+          { \${font_size} \selectfont
+            \color[HTML]{${color}}
+            ${content}}
+          \end{document}]],
+      },
+    },
+  },
   picker = {
     enabled = true,
     ui_select = true,
